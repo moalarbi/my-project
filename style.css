@@ -88,9 +88,8 @@ body {
     margin: 0 auto;
     padding: 0 20px;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    gap: 16px;
 }
 
 .brand {
@@ -110,31 +109,21 @@ body {
     letter-spacing: 0.5px;
 }
 
-.actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-}
-
 /* Buttons */
 .btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 8px 16px;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
     border: none;
     border-radius: var(--radius-sm);
     font-family: inherit;
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
     white-space: nowrap;
-}
-
-.btn svg {
-    flex-shrink: 0;
 }
 
 .btn-primary {
@@ -147,14 +136,11 @@ body {
     transform: translateY(-1px);
 }
 
-.btn-secondary {
-    background: var(--primary-light);
-    color: var(--primary);
-    border: 1px solid var(--border-green);
-}
-
-.btn-secondary:hover {
-    background: var(--primary-medium);
+.btn-large {
+    padding: 14px 32px;
+    font-size: 16px;
+    width: 100%;
+    max-width: 300px;
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -163,7 +149,7 @@ body {
 .document-wrapper {
     max-width: 900px;
     margin: 0 auto;
-    padding: 100px 20px 40px;
+    padding: 80px 15px 40px;
 }
 
 .document-card {
@@ -183,22 +169,28 @@ body {
 
 .hero-banner {
     background: var(--primary);
-    padding: 28px 24px;
+    padding: 35px 20px;
 }
 
 .hero-title {
     color: var(--white);
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 1.4;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.5;
     margin: 0;
+}
+
+.hero-title span {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 5px;
 }
 
 .hero-subtitle {
     color: var(--text-muted);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
-    padding: 12px 24px;
+    padding: 12px 20px;
     background: var(--primary-light);
     border-bottom: 1px solid var(--border-green);
 }
@@ -207,28 +199,35 @@ body {
    Meta Section
    ═══════════════════════════════════════════════════════════════════ */
 .meta-section {
-    padding: 28px 24px;
+    padding: 25px 20px;
     border-bottom: 1px solid var(--border-color);
 }
 
-.meta-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-}
-
-.meta-card {
+.meta-single-card {
     background: var(--primary-light);
     border: 1px solid var(--border-green);
     border-radius: var(--radius-md);
-    padding: 16px 18px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 12px;
+}
+
+.meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border-green);
+}
+
+.meta-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
 }
 
 .meta-label {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-muted);
     font-weight: 500;
 }
@@ -237,24 +236,20 @@ body {
     font-size: 15px;
     color: var(--text-primary);
     font-weight: 600;
-}
-
-.meta-value.company-name {
-    font-size: 14px;
-    line-height: 1.4;
+    text-align: left;
 }
 
 /* ═══════════════════════════════════════════════════════════════════
    Scope Section
    ═══════════════════════════════════════════════════════════════════ */
 .scope-section {
-    padding: 28px 24px;
+    padding: 25px 20px;
     border-bottom: 1px solid var(--border-color);
 }
 
 .section-title {
     font-size: 18px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--primary);
     margin-bottom: 20px;
     padding-bottom: 10px;
@@ -276,7 +271,7 @@ body {
 
 .scope-header {
     background: var(--primary-light);
-    padding: 16px 18px;
+    padding: 15px;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -289,14 +284,14 @@ body {
 
 .scope-title {
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--primary);
     margin: 0;
 }
 
 .scope-list {
     list-style: none;
-    padding: 16px 18px;
+    padding: 15px;
 }
 
 .scope-item {
@@ -312,10 +307,6 @@ body {
     padding-bottom: 0;
 }
 
-.scope-item:first-child {
-    padding-top: 0;
-}
-
 .item-bullet {
     width: 6px;
     height: 6px;
@@ -327,9 +318,8 @@ body {
 
 .item-content {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px;
+    flex-direction: column;
+    gap: 2px;
 }
 
 .item-name {
@@ -347,7 +337,7 @@ body {
    Pricing Section
    ═══════════════════════════════════════════════════════════════════ */
 .pricing-section {
-    padding: 28px 24px;
+    padding: 30px 20px;
     border-bottom: 1px solid var(--border-color);
     display: flex;
     justify-content: center;
@@ -357,17 +347,18 @@ body {
     background: var(--primary-light);
     border: 2px solid var(--primary);
     border-radius: var(--radius-lg);
-    padding: 28px 48px;
+    padding: 25px 30px;
     text-align: center;
-    min-width: 280px;
+    width: 100%;
+    max-width: 400px;
 }
 
 .pricing-label {
     display: block;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--primary);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .pricing-amount {
@@ -379,7 +370,7 @@ body {
 }
 
 .amount {
-    font-size: 42px;
+    font-size: 38px;
     font-weight: 700;
     color: var(--primary);
     line-height: 1;
@@ -387,7 +378,7 @@ body {
 
 .currency {
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--primary);
 }
 
@@ -401,7 +392,7 @@ body {
    Notes Section
    ═══════════════════════════════════════════════════════════════════ */
 .notes-section {
-    padding: 28px 24px;
+    padding: 25px 20px;
     border-bottom: 1px solid var(--border-color);
 }
 
@@ -433,31 +424,33 @@ body {
    Footer
    ═══════════════════════════════════════════════════════════════════ */
 .document-footer {
-    padding: 24px;
+    padding: 30px 20px;
     background: var(--primary-light);
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
-    gap: 20px;
+    gap: 25px;
 }
 
 .footer-content {
-    flex: 1;
+    width: 100%;
+    text-align: center;
 }
 
 .footer-brand-name {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 700;
     color: var(--primary);
     display: block;
-    margin-bottom: 12px;
+    margin-bottom: 15px;
     letter-spacing: 0.5px;
 }
 
 .footer-contact {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px 25px;
 }
 
 .contact-item {
@@ -473,174 +466,55 @@ body {
     flex-shrink: 0;
 }
 
-.qr-section {
+.print-action-bottom {
+    width: 100%;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-}
-
-#qrcode {
-    background: var(--white);
-    padding: 8px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-green);
-}
-
-#qrcode img,
-#qrcode canvas {
-    display: block;
-}
-
-.qr-label {
-    font-size: 11px;
-    color: var(--text-muted);
-    font-weight: 500;
+    justify-content: center;
 }
 
 /* ═══════════════════════════════════════════════════════════════════
    Responsive Design
    ═══════════════════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
-    .top-bar-content {
-        flex-direction: column;
-        gap: 12px;
-    }
-    
-    .actions {
-        width: 100%;
-        justify-content: center;
-    }
-    
-    .btn {
-        flex: 1;
-        justify-content: center;
-        min-width: 100px;
-    }
-    
-    .document-wrapper {
-        padding-top: 120px;
-    }
-    
     .hero-title {
-        font-size: 18px;
+        font-size: 20px;
     }
-    
-    .meta-grid {
-        grid-template-columns: 1fr;
+    .hero-title span {
+        font-size: 24px;
     }
-    
     .scope-grid {
         grid-template-columns: 1fr;
     }
-    
-    .amount {
-        font-size: 36px;
-    }
-    
-    .document-footer {
+    .meta-row {
         flex-direction: column;
-        text-align: center;
+        align-items: flex-start;
+        gap: 4px;
     }
-    
+    .meta-value {
+        text-align: right;
+        width: 100%;
+    }
     .footer-contact {
+        flex-direction: column;
         align-items: center;
     }
 }
 
-@media (max-width: 480px) {
-    .hero-banner {
-        padding: 20px 16px;
-    }
-    
-    .hero-title {
-        font-size: 16px;
-    }
-    
-    .meta-section,
-    .scope-section,
-    .pricing-section,
-    .notes-section,
-    .document-footer {
-        padding: 20px 16px;
-    }
-    
-    .pricing-box {
-        padding: 24px 32px;
-        min-width: auto;
-        width: 100%;
-    }
-    
-    .amount {
-        font-size: 32px;
-    }
-    
-    .actions {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-    }
-    
-    .btn:last-child {
-        grid-column: span 2;
-    }
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   Print Styles
-   ═══════════════════════════════════════════════════════════════════ */
+/* Print Styles */
 @media print {
-    * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-    }
-    
     body {
-        background: var(--white) !important;
-        padding: 0 !important;
+        background: white;
     }
-    
-    .top-bar,
-    .toast {
+    .top-bar, .print-action-bottom {
         display: none !important;
     }
-    
     .document-wrapper {
-        padding: 0 !important;
-        max-width: 100% !important;
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
     }
-    
     .document-card {
-        border: 1px solid var(--border-green) !important;
-        box-shadow: none !important;
-        border-radius: 0 !important;
-    }
-    
-    .hero-banner {
-        background: var(--primary) !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-    }
-    
-    .hero-title {
-        color: var(--white) !important;
-    }
-    
-    .meta-card,
-    .scope-header,
-    .document-footer {
-        background: var(--primary-light) !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-    }
-    
-    .pricing-box {
-        background: var(--primary-light) !important;
-        border: 2px solid var(--primary) !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-    }
-    
-    .page-break {
-        page-break-inside: avoid;
+        border: none;
+        box-shadow: none;
     }
 }
