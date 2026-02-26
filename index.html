@@ -1,0 +1,291 @@
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  Golf Studio - Invoice Landing Page
+  ═══════════════════════════════════════════════════════════════════
+  
+  ▶ طريقة التشغيل محلياً:
+    1. حفظ الملفات الثلاثة (index.html, style.css, script.js) في نفس المجلد
+    2. فتح ملف index.html في أي متصفح حديث
+    3. يفضل استخدام خادم محلي مثل Live Server في VS Code
+  
+  ▶ طريقة الرفع على GitHub Pages:
+    1. إنشاء مستودع جديد على GitHub
+    2. رفع الملفات الثلاثة إلى المستودع (في الفرع main)
+    3. الذهاب إلى Settings → Pages
+    4. اختيار Source: Deploy from a branch
+    5. اختيار Branch: main, Folder: / (root)
+    6. الضغط على Save والانتظار دقيقتين
+    7. سيظهر الرابط في الأعلى: https://username.github.io/repository-name
+  
+  ═══════════════════════════════════════════════════════════════════
+-->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عرض سعر - GOLF STUDIO</title>
+    
+    <!-- Google Fonts - IBM Plex Sans Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">تم النسخ بنجاح</div>
+
+    <!-- Top Bar -->
+    <header class="top-bar">
+        <div class="top-bar-content">
+            <div class="brand">
+                <span class="brand-icon">⛳</span>
+                <span class="brand-name">GOLF STUDIO</span>
+            </div>
+            <div class="actions">
+                <button class="btn btn-primary" onclick="printDocument()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    طباعة
+                </button>
+                <button class="btn btn-primary" onclick="generatePDF()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    تحميل PDF
+                </button>
+                <button class="btn btn-secondary" onclick="copyInvoiceNumber()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    نسخ رقم الفاتورة
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Document Card -->
+    <main class="document-wrapper">
+        <div class="document-card" id="document-card">
+            
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-banner">
+                    <h1 class="hero-title">عرض سعر – إدارة التواجد الرقمي والحملات التسويقية</h1>
+                </div>
+                <p class="hero-subtitle">وثيقة عرض سعر رسمية قابلة للطباعة</p>
+            </section>
+
+            <!-- Invoice Meta Section -->
+            <section class="meta-section">
+                <div class="meta-grid">
+                    <div class="meta-card">
+                        <span class="meta-label">رقم الفاتورة</span>
+                        <span class="meta-value" id="invoice-number">002398</span>
+                    </div>
+                    <div class="meta-card">
+                        <span class="meta-label">تاريخ الفاتورة</span>
+                        <span class="meta-value">26/2/2026</span>
+                    </div>
+                    <div class="meta-card">
+                        <span class="meta-label">المقدمة إلى</span>
+                        <span class="meta-value company-name">شركة رؤية الغد للخدمات التسويقية</span>
+                    </div>
+                    <div class="meta-card">
+                        <span class="meta-label">مدة التنفيذ</span>
+                        <span class="meta-value">30 يوم (قابل للتجديد تلقائياً)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scope Section -->
+            <section class="scope-section">
+                <h2 class="section-title">نطاق العمل</h2>
+                
+                <div class="scope-grid">
+                    <!-- Scope Card 1 -->
+                    <div class="scope-card">
+                        <div class="scope-header">
+                            <span class="scope-icon">📱</span>
+                            <h3 class="scope-title">إدارة التواجد الرقمي (TikTok)</h3>
+                        </div>
+                        <ul class="scope-list">
+                            <li class="scope-item">
+                                <span class="item-bullet"></span>
+                                <div class="item-content">
+                                    <span class="item-name">استراتيجية التواجد الرقمي</span>
+                                    <span class="item-count">(استراتيجية واحدة)</span>
+                                </div>
+                            </li>
+                            <li class="scope-item">
+                                <span class="item-bullet"></span>
+                                <div class="item-content">
+                                    <span class="item-name">خطة المحتوى الشهري للتواجد الرقمي</span>
+                                    <span class="item-count">(خطة واحدة)</span>
+                                </div>
+                            </li>
+                            <li class="scope-item">
+                                <span class="item-bullet"></span>
+                                <div class="item-content">
+                                    <span class="item-name">كتابة المحتوى النصي</span>
+                                    <span class="item-count">(9 منشورات شهرياً)</span>
+                                </div>
+                            </li>
+                            <li class="scope-item">
+                                <span class="item-bullet"></span>
+                                <div class="item-content">
+                                    <span class="item-name">إنتاج فيديوهات ذكاء اصطناعي مخصصة</span>
+                                    <span class="item-count">(9 فيديو شهرياً)</span>
+                                </div>
+                            </li>
+                            <li class="scope-item">
+                                <span class="item-bullet"></span>
+                                <div class="item-content">
+                                    <span class="item-name">تقرير الأداء</span>
+                                    <span class="item-count">(تقرير واحد)</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Scope Card 2 -->
+                    <div class="scope-card">
+                        <div class="scope-header">
+                            <span class="scope-icon">🎯</span>
+                            <h3 class="scope-title">إدارة الحملات التسويقية (Snapchat – TikTok)</h3>
+                        </div>
+                        <ul class="scope-list">
+                            <li class="scope-item">
+                                <span class="item-bullet"></span>
+                                <div class="item-content">
+                                    <span class="item-name">استراتيجية الحملة التسويقية</span>
+                                    <span class="item-count">(استراتيجية واحدة)</span>
+                                </div>
+                            </li>
+                            <li class="scope-item">
+                                <span class="item-bullet"></span>
+                                <div class="item-content">
+                                    <span class="item-name">الخطة الإعلانية الشهرية</span>
+                                    <span class="item-count">(خطة واحدة)</span>
+                                </div>
+                            </li>
+                            <li class="scope-item">
+                                <span class="item-bullet"></span>
+                                <div class="item-content">
+                                    <span class="item-name">كتابة المحتوى الإعلاني</span>
+                                    <span class="item-count">(18 منشور شهرياً)</span>
+                                </div>
+                            </li>
+                            <li class="scope-item">
+                                <span class="item-bullet"></span>
+                                <div class="item-content">
+                                    <span class="item-name">إدارة وتحسين الحملات المدفوعة</span>
+                                    <span class="item-count"></span>
+                                </div>
+                            </li>
+                            <li class="scope-item">
+                                <span class="item-bullet"></span>
+                                <div class="item-content">
+                                    <span class="item-name">تقرير الأداء</span>
+                                    <span class="item-count">(تقرير واحد)</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pricing Section -->
+            <section class="pricing-section">
+                <div class="pricing-box">
+                    <span class="pricing-label">الاستثمار الشهري</span>
+                    <div class="pricing-amount">
+                        <span class="amount">3,000</span>
+                        <span class="currency">ريال سعودي</span>
+                    </div>
+                    <p class="pricing-note">شهرياً – لمدة 30 يوم – قابل للتجديد تلقائياً</p>
+                </div>
+            </section>
+
+            <!-- Notes Section -->
+            <section class="notes-section">
+                <h2 class="section-title">ملاحظات</h2>
+                <ul class="notes-list">
+                    <li class="note-item">
+                        <span class="note-bullet">•</span>
+                        <span class="note-text">السعر لا يشمل الميزانية الإعلانية المدفوعة للمنصات</span>
+                    </li>
+                    <li class="note-item">
+                        <span class="note-bullet">•</span>
+                        <span class="note-text">إنتاج المحتوى يتم بالذكاء الاصطناعي (حسب المواد المعتمدة)</span>
+                    </li>
+                    <li class="note-item">
+                        <span class="note-bullet">•</span>
+                        <span class="note-text">في حال الحاجة لتصوير واقعي يتم الاتفاق عليه بعقد منفصل</span>
+                    </li>
+                    <li class="note-item">
+                        <span class="note-bullet">•</span>
+                        <span class="note-text">يبدأ التنفيذ بعد استلام الدفعة</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Footer -->
+            <footer class="document-footer">
+                <div class="footer-content">
+                    <div class="footer-brand">
+                        <span class="footer-brand-name">GOLF STUDIO</span>
+                    </div>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            <span>0537311886</span>
+                        </div>
+                        <div class="contact-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>Golf.Studio.Adv@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                            <span>www.Golf-Studio.umso.co</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="qr-section">
+                    <div id="qrcode"></div>
+                    <span class="qr-label">امسح للوصول</span>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
